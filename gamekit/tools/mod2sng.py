@@ -591,11 +591,12 @@ def analyse_pitch(s):
     b = min(len(x), a + 8192) if s.loops else min(s.len, a + 8192)
     seg = x[a:b]
     if len(seg) < 512 or not np.any(seg):
-        return None, [], 0.0
+        return None, [], 0.0, 0.0
     L, mag, hz = log_spectrum(seg, rate)
     lo = int(BPS * math.log2(30 / F_LO))
     hi = int(BPS * math.log2(1500 / F_LO))
     tones, js = [], []
+    f1 = None                   # (stays None if nothing tonal is in 30-1500 Hz: a drum)
     Lw = L.copy()
     top = L.max()
     for k in range(5):
